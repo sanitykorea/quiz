@@ -4,9 +4,10 @@ name: 입시 알림 (전형 일정)
 # cron은 UTC 기준 — KST 09:00~19:00 = UTC 00:00~10:00
 # 일정 알림의 기본 실행처. GitHub 예약은 자주 건너뛰므로(9/11 하루 0회) 20분마다 두드리고,
 # 맥 launchd(ALERT_MODE=backup)가 18분 늦게 빈자리를 메운다. 보낸 기록·완료는 학습포털(/api/ipsi)로 공유.
+# 2026-12-18 전형 종료 → 예약 실행 중지. 되살리려면 schedule 주석만 풀면 된다.
 on:
-  schedule:
-    - cron: '7,27,47 * * * *'
+#  schedule:
+#    - cron: '7,27,47 * * * *'
   workflow_dispatch:
 
 # 상태 파일(ipsi_state.json)을 커밋해 다음 실행이 변동을 비교할 수 있게 한다
